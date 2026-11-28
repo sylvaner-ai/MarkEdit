@@ -56,7 +56,6 @@ extension EditorViewController {
       modernBackgroundView.leadingAnchor.constraint(equalTo: wrapper.leadingAnchor),
       modernBackgroundView.trailingAnchor.constraint(equalTo: wrapper.trailingAnchor),
       modernBackgroundView.bottomAnchor.constraint(equalTo: wrapper.bottomAnchor),
-      modernBackgroundView.topAnchor.constraint(equalTo: modernEffectView.bottomAnchor),
     ])
 
     modernEffectView.material = .titlebar
@@ -216,6 +215,7 @@ extension EditorViewController {
     )
 
     modernEffectHeight.constant = view.safeAreaInsets.top + panelDivider.frame.height
+    updatePanelDivider(animated: animated)
     modernDividerView.update(animated).alphaValue = findPanel.mode == .hidden ? 0 : AppDesign.dividerAlpha
 
     // The position of this divider should be fixed

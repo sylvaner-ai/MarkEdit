@@ -30,12 +30,17 @@ extension EditorViewController {
   func updateBackdrop(color: NSColor) {
     let translucent = isTranslucent
 
-    // 0.95 is almost opaque, 0.2 is very translucent
+    // 0.97 is almost opaque, 0.47 is very translucent while text stays readable
     let intensity = min(max(AppPreferences.Design.translucencyIntensity, 0), 1)
-    backdropView.tintColor = color.withAlphaComponent(0.95 - 0.75 * intensity).resolvedColor()
+    backdropView.tintColor = color.withAlphaComponent(0.97 - 0.5 * intensity).resolvedColor()
     backdropView.isHidden = !translucent
     modernBackgroundView.isHidden = translucent
     view.window?.isOpaque = !translucent
+
+    // Without this, the space left by a hidden title bar is not painted
+    let fullHeight = AppPreferences.Design.autoHideTitleBar
+    NSLayoutConstraint.deactivate([fullHeight ? backgroundBelowTitleBar : backgroundFullHeight])
+    NSLayoutConstraint.activate([fullHeight ? backgroundFullHeight : backgroundBelowTitleBar])
 
     if translucent {
       view.window?.backgroundColor = .clear
@@ -50,6 +55,13 @@ extension EditorViewController {
   func titleBarVisibilityDidChange(animated: Bool) {
     let alpha = chrome.isTitleBarRevealed ? 1.0 : 0.0
     (animated ? modernEffectView.animator() : modernEffectView).alphaValue = alpha
+    updatePanelDivider(animated: animated)
+  }
+
+  /// The divider under the title bar goes away with it, unless it also borders the find panel.
+  func updatePanelDivider(animated: Bool) {
+    let visible = chrome.isTitleBarRevealed || findPanel.mode != .hidden
+    (animated ? panelDivider.animator() : panelDivider).alphaValue = visible ? AppDesign.dividerAlpha : 0
   }
 
   /// Counting walks the whole document, only do it while the footer is visible.

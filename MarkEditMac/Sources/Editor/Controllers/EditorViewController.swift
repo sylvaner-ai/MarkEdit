@@ -13,6 +13,7 @@ import MarkEditKit
 import Statistics
 import TextCompletion
 
+// swiftlint:disable:next type_body_length
 final class EditorViewController: NSViewController {
   var hasFinishedLoading = false {
     didSet {
@@ -108,6 +109,15 @@ final class EditorViewController: NSViewController {
   private(set) lazy var chrome = EditorChromeController(editor: self)
 
   var footerTask: Task<Void, Never>?
+
+  // The opaque background stops below the title bar, unless the title bar auto-hides
+  private(set) lazy var backgroundBelowTitleBar = {
+    modernBackgroundView.topAnchor.constraint(equalTo: modernEffectView.bottomAnchor)
+  }()
+
+  private(set) lazy var backgroundFullHeight = {
+    modernBackgroundView.topAnchor.constraint(equalTo: view.topAnchor)
+  }()
 
   private(set) lazy var findPanel = {
     let panel = EditorFindPanel()
