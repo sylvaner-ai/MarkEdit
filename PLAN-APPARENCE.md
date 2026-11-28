@@ -1,6 +1,13 @@
 # Plan de travail : nouvelle apparence de MarkEdit
 
-Statut : **validé**, valeurs proposées par défaut comprises. Aucun code modifié ni compilé à ce stade.
+Statut : **réalisé** sur la branche `apparence`, en attente du test d'ensemble. Rien n'est envoyé sur GitHub.
+
+Compiler la version à utiliser (après `yarn build` dans `CoreEditor`) :
+`xcodebuild build -project MarkEdit.xcodeproj -scheme MarkEditMac -configuration Release -destination 'platform=macOS' -derivedDataPath build/dd`
+
+La configuration Debug s'arrête au lancement avec la signature locale (écriture refusée dans le conteneur partagé) : utiliser la configuration Release.
+
+À contrôler lors du test : apparition des barres au survol, rendu de la transparence selon le fond, plein écran, onglets et fusion de fenêtres, thème sombre, « Réduire la transparence », Coup d'œil, gros document.
 
 ## 1. Objectif
 
