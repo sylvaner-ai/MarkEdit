@@ -27,6 +27,14 @@
               "在 ${applicationName} 中建立新文件"
             ]
           }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Créer un document dans ${applicationName}"
+            ]
+          }
         }
       }
     },
@@ -54,6 +62,14 @@
             "state" : "translated",
             "values" : [
               "在 ${applicationName} 中執行 JavaScript"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Évaluer du JavaScript dans ${applicationName}"
             ]
           }
         }
@@ -85,6 +101,14 @@
               "在 ${applicationName} 中獲取檔案內容"
             ]
           }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Obtenir le contenu du fichier dans ${applicationName}"
+            ]
+          }
         }
       }
     },
@@ -112,6 +136,14 @@
             "state" : "translated",
             "values" : [
               "在 ${applicationName} 中更新檔案內容"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Modifier le contenu du fichier dans ${applicationName}"
             ]
           }
         }

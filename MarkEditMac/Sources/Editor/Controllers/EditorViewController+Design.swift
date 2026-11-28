@@ -14,7 +14,16 @@ extension EditorViewController {
     return AppPreferences.Design.translucentBackground && !AppDesign.reduceTransparency && !isFullScreen
   }
 
+  /// False until the editor builds its own view hierarchy, e.g., while preloading.
+  var hasDesignViews: Bool {
+    backdropView.superview != nil
+  }
+
   func updateDesign() {
+    guard hasDesignViews else {
+      return
+    }
+
     updateWindowColors(.current)
     chrome.reset()
   }
@@ -28,6 +37,10 @@ extension EditorViewController {
 
   /// Colors of the window backdrop, used instead of the opaque background when translucent.
   func updateBackdrop(color: NSColor) {
+    guard hasDesignViews else {
+      return
+    }
+
     let translucent = isTranslucent
 
     // 0.97 is almost opaque, 0.47 is very translucent while text stays readable

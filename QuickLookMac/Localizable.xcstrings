@@ -15,6 +15,12 @@
             "state" : "translated",
             "value" : "打開 MarkEdit 以完成設定。"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez MarkEdit pour terminer la configuration."
+          }
         }
       }
     },
@@ -32,6 +38,12 @@
             "state" : "translated",
             "value" : "重設視窗大小"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser la taille de la fenêtre"
+          }
         }
       }
     },
@@ -48,6 +60,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新啟動“快速查看”後生效"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prend effet après le redémarrage de Coup d’œil"
           }
         }
       }
