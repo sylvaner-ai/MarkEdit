@@ -28,7 +28,6 @@ extension EditorViewController {
     backdropView.frame = wrapper.bounds
     backdropView.autoresizingMask = [.width, .height]
     wrapper.addSubview(backdropView)
-    chrome.attach(to: wrapper)
 
     wrapper.addSubview(modernBackgroundView)
     wrapper.addSubview(findPanel)

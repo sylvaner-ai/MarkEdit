@@ -27,6 +27,7 @@ final class EditorChromeController: NSResponder {
   private(set) var isFooterRevealed = true
   private var hideTasks = [Edge: Task<Void, Never>]()
   private var menuTrackingDepth = 0
+  private weak var trackedView: NSView?
 
   init(editor: EditorViewController) {
     self.editor = editor
@@ -40,14 +41,6 @@ final class EditorChromeController: NSResponder {
   @available(*, unavailable)
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
-  }
-
-  func attach(to view: NSView) {
-    view.addTrackingArea(NSTrackingArea(
-      rect: .zero,
-      options: [.mouseMoved, .mouseEnteredAndExited, .activeAlways, .inVisibleRect],
-      owner: self
-    ))
   }
 
   override func mouseEntered(with event: NSEvent) {
@@ -65,6 +58,7 @@ final class EditorChromeController: NSResponder {
 
   /// Applies the preferences and the current pointer location, without animation.
   func reset() {
+    trackPointer()
     hideTasks.values.forEach { $0.cancel() }
     hideTasks.removeAll()
 
@@ -92,6 +86,24 @@ final class EditorChromeController: NSResponder {
 private extension EditorChromeController {
   var isFullScreen: Bool {
     editor?.view.window?.styleMask.contains(.fullScreen) ?? false
+  }
+
+  /// Tracks the whole window frame, the title bar swallows events meant for the content below it.
+  func trackPointer() {
+    guard let frameView = editor?.view.window?.contentView?.superview, frameView !== trackedView else {
+      return
+    }
+
+    if let trackedView {
+      trackedView.trackingAreas.filter { $0.owner === self }.forEach(trackedView.removeTrackingArea)
+    }
+
+    trackedView = frameView
+    frameView.addTrackingArea(NSTrackingArea(
+      rect: .zero,
+      options: [.mouseMoved, .mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+      owner: self
+    ))
   }
 
   func shouldAutoHide(_ edge: Edge) -> Bool {
