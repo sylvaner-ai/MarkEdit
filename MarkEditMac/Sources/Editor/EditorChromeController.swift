@@ -74,18 +74,47 @@ final class EditorChromeController: NSResponder {
     editor?.titleBarVisibilityDidChange(animated: false)
   }
 
-  /// Applies the current state again, e.g., after the footer is enabled.
-  func apply() {
-    applyTitleBar(animated: false)
-    applyFooter(animated: false)
+  /// Shows or hides the footer according to the preferences and the current state.
+  func applyFooter(animated: Bool) {
+    guard let editor else {
+      return
+    }
+
+    let footer = editor.statusView
+    let isEnabled = AppPreferences.Editor.showSelectionStatus
+    let isVisible = isFooterVisible
+
+    if isVisible {
+      footer.isHidden = false
+      editor.updateFooterCounts(immediately: true)
+    }
+
+    let completion: @MainActor @Sendable () -> Void = { [weak self, weak footer] in
+      // A hidden view doesn't intercept clicks
+      guard let self, let footer else {
+        return
+      }
+
+      footer.isHidden = !self.isFooterVisible
+    }
+
+    animate(
+      animated && isEnabled,
+      changes: { footer.animator().alphaValue = isVisible ? 1 : 0 },
+      completion: completion
+    )
   }
 }
 
 // MARK: - Private
 
 private extension EditorChromeController {
+  var isFooterVisible: Bool {
+    AppPreferences.Editor.showSelectionStatus && isFooterRevealed
+  }
+
   var isFullScreen: Bool {
-    editor?.view.window?.styleMask.contains(.fullScreen) ?? false
+    editor?.view.window?.isFullScreen ?? false
   }
 
   /// Tracks the whole window frame, the title bar swallows events meant for the content below it.
@@ -161,7 +190,8 @@ private extension EditorChromeController {
 
   func scheduleHide(_ edge: Edge) {
     let isRevealed = edge == .top ? isTitleBarRevealed : isFooterRevealed
-    guard isRevealed, shouldAutoHide(edge), hideTasks[edge] == nil else {
+    // Cheapest checks first, this runs on every pointer move
+    guard hideTasks[edge] == nil, isRevealed, shouldAutoHide(edge) else {
       return
     }
 
@@ -230,36 +260,6 @@ private extension EditorChromeController {
     }
 
     editor.titleBarVisibilityDidChange(animated: animated)
-  }
-
-  func applyFooter(animated: Bool) {
-    guard let editor else {
-      return
-    }
-
-    let footer = editor.statusView
-    let isEnabled = AppPreferences.Editor.showSelectionStatus
-    let isVisible = isEnabled && isFooterRevealed
-
-    if isVisible {
-      footer.isHidden = false
-      editor.updateFooterCounts(immediately: true)
-    }
-
-    let completion: @MainActor @Sendable () -> Void = { [weak self, weak footer] in
-      // A hidden view doesn't intercept clicks
-      guard let self, let footer else {
-        return
-      }
-
-      footer.isHidden = !(AppPreferences.Editor.showSelectionStatus && self.isFooterRevealed)
-    }
-
-    animate(
-      animated && isEnabled,
-      changes: { footer.animator().alphaValue = isVisible ? 1 : 0 },
-      completion: completion
-    )
   }
 
   func animate(_ animated: Bool, changes: () -> Void, completion: (@MainActor @Sendable () -> Void)? = nil) {

@@ -26,8 +26,7 @@ struct AppearanceSettingsView: View {
             }
 
           Text(Localized.Settings.translucencyHint)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+            .formDescription()
         }
         .formLabel(alignment: .top, Localized.Settings.background)
 
@@ -80,14 +79,13 @@ struct AppearanceSettingsView: View {
               AppPreferences.Design.autoHideTitleBar = autoHideTitleBar
             }
 
-          Toggle(Localized.Settings.autoHideFooter, isOn: $autoHideFooter)
+          Toggle(Localized.Settings.selectionStatus, isOn: $autoHideFooter)
             .onChange(of: autoHideFooter) {
               AppPreferences.Design.autoHideFooter = autoHideFooter
             }
 
           Text(Localized.Settings.autoHideHint)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+            .formDescription()
         }
         .formLabel(alignment: .top, Localized.Settings.autoHide)
       }

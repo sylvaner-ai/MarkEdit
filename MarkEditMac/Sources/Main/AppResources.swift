@@ -302,7 +302,6 @@ extension Localized.Settings {
   static let minimumMargin = String(localized: "Minimum Margin:", comment: "Label for the minimum horizontal margin slider")
   static let autoHide = String(localized: "Auto-Hide:", comment: "Label for auto-hiding options")
   static let autoHideTitleBar = String(localized: "Title bar, toolbar and tabs", comment: "Option to hide the title bar until hovered")
-  static let autoHideFooter = String(localized: "Footer", comment: "Option to show the footer with counters and cursor position")
   static let autoHideHint = String(localized: "Move the pointer to the edge of the window to reveal them.", comment: "Hint for auto-hiding options")
 }
 

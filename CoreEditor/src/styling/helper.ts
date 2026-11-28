@@ -126,17 +126,17 @@ export function notifyBackgroundColor(inputColor?: string) {
  * The native app needs the opaque theme color, even when the editor is made translucent.
  */
 export function getThemeBackgroundColor() {
-  const translucency = styleSheets.translucency;
-  const wasDisabled = translucency?.disabled ?? true;
+  const sheet = styleSheets.translucency;
+  const isActive = sheet !== undefined && !sheet.disabled;
 
-  if (!wasDisabled && translucency !== undefined) {
-    translucency.disabled = true;
+  if (isActive) {
+    sheet.disabled = true;
   }
 
   const color = getComputedStyle(window.editor.dom).backgroundColor;
 
-  if (!wasDisabled && translucency !== undefined) {
-    translucency.disabled = false;
+  if (isActive) {
+    sheet.disabled = false;
   }
 
   return color;

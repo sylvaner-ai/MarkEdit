@@ -135,15 +135,16 @@ public final class StatisticsController: NSViewController {
 
 private extension ReadableContent {
   var result: StatisticsResult {
-    StatisticsResult(
+    let counts = TextCounts(content: self)
+    return StatisticsResult(
       // Length of the full text
-      characters: sourceText.count,
+      characters: counts.characters,
       // Result from the syntax tree
       paragraphs: paragraphCount,
       // Result from the syntax tree
       comments: commentCount,
       // Result from the NLP tokenizer
-      words: Tokenizer.count(text: trimmedText, unit: .word),
+      words: counts.words,
       // Result from the NLP tokenizer
       sentences: Tokenizer.count(text: trimmedText, unit: .sentence)
     )

@@ -1,16 +1,13 @@
 import { EditorView } from '@codemirror/view';
 import { EditorColors, EditorTheme, ColorScheme } from '../types';
-import { buildTheme, buildHighlight, tags } from '../builder';
+import { buildTheme, buildHighlight, headingSelector, tags } from '../builder';
 
 /**
  * Plain, distraction-free themes: uniform text, bold headings of the same size,
  * dimmed Markdown symbols and no tinted backgrounds.
  */
-export function buildPlainTheme(colors: EditorColors, dimmed: string, scheme: ColorScheme): EditorTheme {
-  const headings = [1, 2, 3, 4, 5, 6].map(level => {
-    const cls = `.cm-md-heading${level}`;
-    return `${cls}, *:has(> ${cls})`;
-  }).join(', ');
+export function buildPlainTheme(colors: EditorColors, scheme: ColorScheme): EditorTheme {
+  const headings = [1, 2, 3, 4, 5, 6].map(headingSelector).join(', ');
 
   const overrides = EditorView.theme({
     [headings]: { fontSize: 'inherit !important' },
@@ -39,7 +36,7 @@ export function buildPlainTheme(colors: EditorColors, dimmed: string, scheme: Co
         tags.url, tags.link, tags.linkMark, tags.quoteMark, tags.listMark, tags.codeMark,
         tags.codeInfo, tags.tableMark,
       ],
-      color: dimmed,
+      color: colors.comment,
     },
   ], scheme);
 

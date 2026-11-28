@@ -110,7 +110,7 @@ enum AppPreferences {
     @Storage(key: "editor.show-selection-status", defaultValue: true)
     static var showSelectionStatus: Bool {
       didSet {
-        performUpdates { $0.setShowSelectionStatus(enabled: showSelectionStatus) }
+        performUpdates { $0.updateFooterVisibility() }
       }
     }
 
@@ -362,7 +362,8 @@ extension AppPreferences {
     @Storage(key: "design.transparency", defaultValue: 0.4)
     static var transparency: Double {
       didSet {
-        performUpdates { $0.updateDesign() }
+        // Sliders fire continuously, only refresh what they change
+        performUpdates { $0.updateBackdrop() }
       }
     }
 
@@ -370,7 +371,8 @@ extension AppPreferences {
     @Storage(key: "design.blur", defaultValue: 0.5)
     static var blur: Double {
       didSet {
-        performUpdates { $0.updateDesign() }
+        // Sliders fire continuously, only refresh what they change
+        performUpdates { $0.updateBackdrop() }
       }
     }
 

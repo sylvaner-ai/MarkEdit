@@ -19,7 +19,7 @@ const colors: EditorColors = {
 };
 
 export default function PlainLight(): EditorTheme {
-  return buildPlainTheme(colors, '#8e8e93', 'light');
+  return buildPlainTheme(colors, 'light');
 }
 
 export { colors };

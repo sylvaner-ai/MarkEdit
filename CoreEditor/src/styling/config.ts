@@ -9,6 +9,7 @@ import { invisiblesExtension } from './nodes/invisible';
 import { lineIndicatorLayer } from './nodes/line';
 import { selectedLinesDecoration } from './nodes/selection';
 import { calculateFontSize } from './nodes/heading';
+import { headingSelector } from './builder';
 import { shadowableTextColor, updateStyleSheet } from './helper';
 import { isMouseDown } from '../modules/events';
 import { tryGetEditor, afterDomUpdate, isMotionReduced } from '../common/utils';
@@ -29,6 +30,9 @@ export default interface StyleSheets {
   pageLayout?: HTMLStyleElement;
   translucency?: HTMLStyleElement;
 }
+
+// Embedded editors, such as table cells, are excluded
+const outerContent = '.cm-editor:not(.cm-editor .cm-editor) > .cm-scroller > .cm-content';
 
 export function setUp(config: Config, colors: EditorColors) {
   setEditorColors(colors);
@@ -99,8 +103,7 @@ export function setFontFace(fontFace: WebFontFace) {
 export function setFontSize(fontSize: number) {
   if (styleSheets.fontSize === undefined) {
     const h = (level: number): string => {
-      const cls = `.cm-md-heading${level}`;
-      return `${cls}, *:has(> ${cls}) { font-size: var(--markedit-markdown-heading${level}-font-size); }`;
+      return `${headingSelector(level)} { font-size: var(--markedit-markdown-heading${level}-font-size); }`;
     };
 
     styleSheets.fontSize = createStyleSheet(`
@@ -146,7 +149,7 @@ export function setInvisiblesBehavior(behavior: InvisiblesBehavior) {
 export function setTypewriterMode(enabled: boolean) {
   if (styleSheets.typewriterMode === undefined) {
     styleSheets.typewriterMode = createStyleSheet(`
-      .cm-editor:not(.cm-editor .cm-editor) > .cm-scroller > .cm-content {
+      ${outerContent} {
         padding-top: 50vh !important;
       }
     `, false);
@@ -191,13 +194,11 @@ export function setLineHeight(lineHeight: number) {
 export function setPageLayout(lineLength: number, minimumMargin: number) {
   styleSheets.pageLayout ??= createStyleSheet('');
 
-  // Embedded editors, such as table cells, must not be affected
-  const content = '.cm-editor:not(.cm-editor .cm-editor) > .cm-scroller > .cm-content';
   const margin = `${Math.max(0, minimumMargin)}px`;
 
   // The limit only makes sense with line wrapping, otherwise long lines would be clipped
   const limit = lineLength > 0 ? `
-    ${content}.cm-lineWrapping {
+    ${outerContent}.cm-lineWrapping {
       max-width: calc(${lineLength}ch + ${margin} * 2);
       margin-left: auto;
       margin-right: auto;
@@ -205,7 +206,7 @@ export function setPageLayout(lineLength: number, minimumMargin: number) {
   ` : '';
 
   styleSheets.pageLayout.textContent = `
-    ${content} {
+    ${outerContent} {
       padding-left: ${margin};
       padding-right: ${margin};
     }

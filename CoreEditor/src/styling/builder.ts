@@ -301,4 +301,12 @@ function buildInnerBorder(width: number, color?: string) {
   return color !== undefined ? `inset 0px 0px 0px ${width}px ${color}` : 'none';
 }
 
-export { buildTheme, buildHighlight, tags };
+/**
+ * Selects a Markdown heading, together with the line that contains it.
+ */
+function headingSelector(level: number) {
+  const cls = `.cm-md-heading${level}`;
+  return `${cls}, *:has(> ${cls})`;
+}
+
+export { buildTheme, buildHighlight, headingSelector, tags };

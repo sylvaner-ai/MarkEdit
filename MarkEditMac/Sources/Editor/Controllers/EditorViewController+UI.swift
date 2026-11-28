@@ -141,7 +141,7 @@ extension EditorViewController {
     (view.window as? EditorWindow)?.prefersTintedToolbar = prefersTintedToolbar
 
     let isMainWindow = view.window?.isMainWindow ?? false
-    let isFullscreen = view.window?.styleMask.contains(.fullScreen) ?? false
+    let isFullscreen = view.window?.isFullScreen ?? false
     // With an auto-hiding title bar, nothing should show through the space it leaves
     let reduceTransparency = !isMainWindow || AppDesign.reduceTransparency || isFullscreen
       || AppPreferences.Design.autoHideTitleBar

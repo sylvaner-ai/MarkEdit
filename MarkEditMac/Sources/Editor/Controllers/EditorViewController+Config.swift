@@ -69,8 +69,8 @@ extension EditorViewController {
     bridge.config.setInvisiblesBehavior(behavior: behavior)
   }
 
-  func setShowSelectionStatus(enabled: Bool) {
-    chrome.apply()
+  func updateFooterVisibility() {
+    chrome.applyFooter(animated: false)
   }
 
   func setTypewriterMode(enabled: Bool) {

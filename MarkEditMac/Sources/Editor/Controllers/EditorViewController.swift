@@ -108,6 +108,7 @@ final class EditorViewController: NSViewController {
   // Reveals the title bar and the footer on hover
   private(set) lazy var chrome = EditorChromeController(editor: self)
 
+  var footerHasSelection = false
   var footerTask: Task<Void, Never>?
 
   // The opaque background stops below the title bar, unless the title bar auto-hides
@@ -439,6 +440,8 @@ extension EditorViewController {
         documentChanged: documentChanged
       )
 
+      self.updateFooterCounts()
+
       self.pendingResetCount -= 1
       if self.pendingResetCount == 0 {
         self.resetContinuations.forEach { $0.resume() }
@@ -453,7 +456,7 @@ extension EditorViewController {
     }
 
     hasBeenEdited = false
-    setShowSelectionStatus(enabled: AppPreferences.Editor.showSelectionStatus)
+    updateFooterVisibility()
   }
 
   func setHasModalSheet(value: Bool) {

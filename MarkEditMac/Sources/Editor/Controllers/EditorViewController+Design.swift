@@ -10,7 +10,7 @@ import Statistics
 
 extension EditorViewController {
   var isTranslucent: Bool {
-    let isFullScreen = view.window?.styleMask.contains(.fullScreen) ?? false
+    let isFullScreen = view.window?.isFullScreen ?? false
     return AppPreferences.Design.translucentBackground && !AppDesign.reduceTransparency && !isFullScreen
   }
 
@@ -35,6 +35,11 @@ extension EditorViewController {
     )
   }
 
+  /// Applies the backdrop again with the current color.
+  func updateBackdrop() {
+    updateBackdrop(color: webBackgroundColor ?? AppTheme.current.windowBackground)
+  }
+
   /// Tint and blur of the window backdrop, used instead of the opaque background when translucent.
   func updateBackdrop(color: NSColor) {
     guard hasDesignViews else {
@@ -53,8 +58,11 @@ extension EditorViewController {
 
     // Without this, the space left by a hidden title bar is not painted
     let fullHeight = AppPreferences.Design.autoHideTitleBar
-    NSLayoutConstraint.deactivate([fullHeight ? backgroundBelowTitleBar : backgroundFullHeight])
-    NSLayoutConstraint.activate([fullHeight ? backgroundFullHeight : backgroundBelowTitleBar])
+    let active = fullHeight ? backgroundFullHeight : backgroundBelowTitleBar
+    if !active.isActive {
+      NSLayoutConstraint.deactivate([fullHeight ? backgroundBelowTitleBar : backgroundFullHeight])
+      active.isActive = true
+    }
 
     if translucent {
       view.window?.backgroundColor = .clear
@@ -75,14 +83,14 @@ extension EditorViewController {
 
   func titleBarVisibilityDidChange(animated: Bool) {
     let alpha = chrome.isTitleBarRevealed ? 1.0 : 0.0
-    (animated ? modernEffectView.animator() : modernEffectView).alphaValue = alpha
+    modernEffectView.update(animated).alphaValue = alpha
     updatePanelDivider(animated: animated)
   }
 
   /// The divider under the title bar goes away with it, unless it also borders the find panel.
   func updatePanelDivider(animated: Bool) {
     let visible = chrome.isTitleBarRevealed || findPanel.mode != .hidden
-    (animated ? panelDivider.animator() : panelDivider).alphaValue = visible ? AppDesign.dividerAlpha : 0
+    panelDivider.update(animated).alphaValue = visible ? AppDesign.dividerAlpha : 0
   }
 
   /// Counting walks the whole document, only do it while the footer is visible.
@@ -99,6 +107,11 @@ extension EditorViewController {
       }
 
       guard !Task.isCancelled, let content = try? await self?.bridge.core.getReadableContentPair() else {
+        return
+      }
+
+      // A newer request may have been made while waiting for the content
+      guard !Task.isCancelled else {
         return
       }
 

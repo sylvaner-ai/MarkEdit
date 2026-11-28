@@ -285,10 +285,6 @@ private extension AppDelegate {
 
 extension AppDelegate {
   func hideUpdateMenuItem() {
-    for menu in NSApp.mainMenu?.items.compactMap(\.submenu) ?? [] {
-      for item in menu.items where item.action == #selector(checkForUpdates(_:)) {
-        item.isHidden = true
-      }
-    }
+    NSApp.mainMenu?.firstDescendant { $0.action == #selector(checkForUpdates(_:)) }?.isHidden = true
   }
 }

@@ -6,7 +6,7 @@ import Foundation
 import MarkEditKit
 
 /**
- Lightweight counters, computed the same way as the statistics popover.
+ Lightweight counters, shared with the statistics popover.
  */
 public struct TextCounts: Sendable, Equatable {
   public let words: Int
