@@ -101,6 +101,14 @@ final class EditorViewController: NSViewController {
     return anchor.constraint(equalToConstant: 0)
   }()
 
+  // Blurred backdrop showing what's behind the window
+  let backdropView = MaterialView()
+
+  // Reveals the title bar and the footer on hover
+  private(set) lazy var chrome = EditorChromeController(editor: self)
+
+  var footerTask: Task<Void, Never>?
+
   private(set) lazy var findPanel = {
     let panel = EditorFindPanel()
     panel.delegate = self
@@ -272,6 +280,11 @@ final class EditorViewController: NSViewController {
   override func viewWillAppear() {
     super.viewWillAppear()
     configureToolbar()
+  }
+
+  override func viewDidAppear() {
+    super.viewDidAppear()
+    updateDesign()
   }
 
   override func viewDidLayout() {

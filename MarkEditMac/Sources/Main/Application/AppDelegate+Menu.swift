@@ -280,3 +280,15 @@ private extension AppDelegate {
     NSWorkspace.shared.safelyOpenURL(string: "https://github.com/MarkEdit-app/MarkEdit/wiki/Customization#generalupdatebehavior")
   }
 }
+
+// MARK: - Updates
+
+extension AppDelegate {
+  func hideUpdateMenuItem() {
+    for menu in NSApp.mainMenu?.items.compactMap(\.submenu) ?? [] {
+      for item in menu.items where item.action == #selector(checkForUpdates(_:)) {
+        item.isHidden = true
+      }
+    }
+  }
+}

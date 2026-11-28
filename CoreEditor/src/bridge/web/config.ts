@@ -19,6 +19,8 @@ import {
   setIndentUnit,
   setSuggestWhileTyping,
   setSmartQuotesEnabled,
+  setPageLayout,
+  setTranslucentBackground,
 } from '../../modules/config';
 
 /**
@@ -43,6 +45,8 @@ export interface WebModuleConfig extends WebModule {
   setIndentUnit({ unit }: { unit: string }): void;
   setSuggestWhileTyping({ enabled }: { enabled: boolean }): void;
   setSmartQuotesEnabled({ enabled }: { enabled: boolean }): void;
+  setPageLayout({ lineLength, minimumMargin }: { lineLength: CodeGen_Int; minimumMargin: number }): void;
+  setTranslucentBackground({ enabled }: { enabled: boolean }): void;
 }
 
 export class WebModuleConfigImpl implements WebModuleConfig {
@@ -108,5 +112,13 @@ export class WebModuleConfigImpl implements WebModuleConfig {
 
   setSmartQuotesEnabled({ enabled }: { enabled: boolean }): void {
     setSmartQuotesEnabled(enabled);
+  }
+
+  setPageLayout({ lineLength, minimumMargin }: { lineLength: CodeGen_Int; minimumMargin: number }): void {
+    setPageLayout(lineLength, minimumMargin);
+  }
+
+  setTranslucentBackground({ enabled }: { enabled: boolean }): void {
+    setTranslucentBackground(enabled);
   }
 }

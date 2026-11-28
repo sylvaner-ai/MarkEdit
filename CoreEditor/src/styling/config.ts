@@ -26,6 +26,8 @@ export default interface StyleSheets {
   focusMode?: HTMLStyleElement;
   lineHeight?: HTMLStyleElement;
   taskMarker?: HTMLStyleElement;
+  pageLayout?: HTMLStyleElement;
+  translucency?: HTMLStyleElement;
 }
 
 export function setUp(config: Config, colors: EditorColors) {
@@ -36,6 +38,14 @@ export function setUp(config: Config, colors: EditorColors) {
   updateFocusModeStyle(config.focusMode);
   setLineHeight(config.lineHeight);
   setOverscrollBehavior(config.lineWrapping);
+
+  if (config.lineLength !== undefined || config.minimumMargin !== undefined) {
+    setPageLayout(config.lineLength ?? 0, config.minimumMargin ?? 0);
+  }
+
+  if (config.translucentBackground !== undefined) {
+    setTranslucentBackground(config.translucentBackground);
+  }
 
   if (config.showLineNumbers) {
     // Delay because when the window is resizing, the mouse can enter and leave gutters rapidly
@@ -170,6 +180,50 @@ export function setLineHeight(lineHeight: number) {
 
   // Prefer numbers (like 1.5) over percentages (like 150%), see https://developer.mozilla.org/en-US/docs/Web/CSS/line-height#number
   document.documentElement.style.setProperty('--markedit-editor-line-height', `${lineHeight}`);
+}
+
+/**
+ * Center the text column and limit its length.
+ *
+ * @param lineLength Maximum number of characters per line, 0 means unlimited
+ * @param minimumMargin Horizontal space kept on both sides, in pixels
+ */
+export function setPageLayout(lineLength: number, minimumMargin: number) {
+  styleSheets.pageLayout ??= createStyleSheet('');
+
+  // Embedded editors, such as table cells, must not be affected
+  const content = '.cm-editor:not(.cm-editor .cm-editor) > .cm-scroller > .cm-content';
+  const margin = `${Math.max(0, minimumMargin)}px`;
+
+  // The limit only makes sense with line wrapping, otherwise long lines would be clipped
+  const limit = lineLength > 0 ? `
+    ${content}.cm-lineWrapping {
+      max-width: calc(${lineLength}ch + ${margin} * 2);
+      margin-left: auto;
+      margin-right: auto;
+    }
+  ` : '';
+
+  styleSheets.pageLayout.textContent = `
+    ${content} {
+      padding-left: ${margin};
+      padding-right: ${margin};
+    }
+    ${limit}
+  `;
+}
+
+/**
+ * Let the native window backdrop show through the editor.
+ */
+export function setTranslucentBackground(enabled: boolean) {
+  styleSheets.translucency ??= createStyleSheet(`
+    .cm-editor, .cm-editor .cm-gutters {
+      background-color: transparent !important;
+    }
+  `, false);
+
+  styleSheets.translucency.disabled = !enabled;
 }
 
 export function setTaskMarkerStyle(enabled: boolean) {

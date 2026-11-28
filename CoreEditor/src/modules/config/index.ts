@@ -133,6 +133,25 @@ export function setLineHeight(lineHeight: number) {
   notifyEditorConfigChange('lineHeight', lineHeight);
 }
 
+export function setPageLayout(lineLength: number, minimumMargin: number) {
+  window.config.lineLength = lineLength as CodeGen_Int;
+  window.config.minimumMargin = minimumMargin;
+  styling.setPageLayout(lineLength, minimumMargin);
+
+  const editor = tryGetEditor();
+  if (editor !== null) {
+    editor.requestMeasure();
+    afterDomUpdate(refreshEditFocus);
+  }
+
+  adjustGutterPositions();
+}
+
+export function setTranslucentBackground(enabled: boolean) {
+  window.config.translucentBackground = enabled;
+  styling.setTranslucentBackground(enabled);
+}
+
 export function setDefaultLineBreak(lineBreak?: string) {
   window.config.defaultLineBreak = lineBreak;
   notifyEditorConfigChange('defaultLineBreak', lineBreak);

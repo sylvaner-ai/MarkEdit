@@ -146,7 +146,7 @@ enum Localized {
     static let displayOptions = String(localized: "Show:", comment: "Label for display options")
     static let lineNumbers = String(localized: "Line numbers", comment: "Option to show line numbers")
     static let activeLineIndicator = String(localized: "Active line indicator", comment: "Option to show active line indicator")
-    static let selectionStatus = String(localized: "Selection status", comment: "Option to show selection status")
+    static let selectionStatus = String(localized: "Footer", comment: "Option to show the footer with counters and cursor position")
     static let renderInvisibles = String(localized: "Render Invisibles:", comment: "Label for invisibles behavior setting")
     static let never = String(localized: "Never", comment: "Never show invisibles")
     static let selection = String(localized: "Selection", comment: "Show invisibles for selected ranges")
@@ -265,6 +265,44 @@ enum Localized {
     static let disableUpdateChecks = String(localized: "Disable Update Checks", comment: "Title for the \"Disable Update Checks\" button")
     static let checkVersionHistory = String(localized: "Check Version History", comment: "Title for the \"Check Version History\" button")
   }
+}
+
+extension Localized {
+  enum Footer {
+    static func words(_ count: Int) -> String {
+      String(localized: "\(count) words", comment: "Footer counter: number of words")
+    }
+
+    static func characters(_ count: Int) -> String {
+      String(localized: "\(count) characters", comment: "Footer counter: number of characters")
+    }
+
+    static func position(line: Int, column: Int) -> String {
+      String(localized: "Ln \(line), Col \(column)", comment: "Footer: cursor line and column")
+    }
+
+    static func selected(_ counts: String) -> String {
+      String(localized: "Selection: \(counts)", comment: "Footer: counters of the selected text")
+    }
+  }
+}
+
+extension Localized.Settings {
+  // Appearance
+  static let pageAppearance = String(localized: "Appearance", comment: "Window title for appearance settings")
+  static let plainTheme = String(localized: "Plain", comment: "Name of the distraction-free theme")
+  static let background = String(localized: "Background:", comment: "Label for window background options")
+  static let translucentBackground = String(localized: "Translucent and blurred", comment: "Option to see through the window with a blur effect")
+  static let intensity = String(localized: "Intensity:", comment: "Label for the translucency intensity slider")
+  static let translucencyHint = String(localized: "Opaque in full screen or when transparency is reduced.", comment: "Hint for translucent background")
+  static let lineLength = String(localized: "Line Length:", comment: "Label for maximum line length")
+  static let unlimited = String(localized: "Unlimited", comment: "Lines follow the window width")
+  static let charactersFormat = String(localized: "About %lld characters", comment: "Maximum number of characters per line")
+  static let minimumMargin = String(localized: "Minimum Margin:", comment: "Label for the minimum horizontal margin slider")
+  static let autoHide = String(localized: "Auto-Hide:", comment: "Label for auto-hiding options")
+  static let autoHideTitleBar = String(localized: "Title bar, toolbar and tabs", comment: "Option to hide the title bar until hovered")
+  static let autoHideFooter = String(localized: "Footer", comment: "Option to show the footer with counters and cursor position")
+  static let autoHideHint = String(localized: "Move the pointer to the edge of the window to reveal them.", comment: "Hint for auto-hiding options")
 }
 
 // Icon set used in the app: https://developer.apple.com/sf-symbols/

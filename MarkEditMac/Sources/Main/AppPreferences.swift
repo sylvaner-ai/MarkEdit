@@ -61,7 +61,7 @@ enum AppPreferences {
   }
 
   enum Editor {
-    @Storage(key: "editor.light-theme", defaultValue: AppTheme.GitHubLight.editorTheme)
+    @Storage(key: "editor.light-theme", defaultValue: AppTheme.PlainLight.editorTheme)
     static var lightTheme: String {
       didSet {
         Task { @MainActor in
@@ -70,7 +70,7 @@ enum AppPreferences {
       }
     }
 
-    @Storage(key: "editor.dark-theme", defaultValue: AppTheme.GitHubDark.editorTheme)
+    @Storage(key: "editor.dark-theme", defaultValue: AppTheme.PlainDark.editorTheme)
     static var darkTheme: String {
       didSet {
         Task { @MainActor in
@@ -93,14 +93,14 @@ enum AppPreferences {
       }
     }
 
-    @Storage(key: "editor.show-line-numbers", defaultValue: true)
+    @Storage(key: "editor.show-line-numbers", defaultValue: false)
     static var showLineNumbers: Bool {
       didSet {
         performUpdates { $0.setShowLineNumbers(enabled: showLineNumbers) }
       }
     }
 
-    @Storage(key: "editor.show-active-line-indicator", defaultValue: true)
+    @Storage(key: "editor.show-active-line-indicator", defaultValue: false)
     static var showActiveLineIndicator: Bool {
       didSet {
         performUpdates { $0.setShowActiveLineIndicator(enabled: showActiveLineIndicator) }
@@ -321,6 +321,9 @@ extension AppPreferences {
       visibleWhitespaceCharacter: AppRuntimeConfig.visibleWhitespaceCharacter,
       visibleLineBreakCharacter: AppRuntimeConfig.visibleLineBreakCharacter,
       searchNormalizers: AppRuntimeConfig.searchNormalizers,
+      lineLength: Design.lineLength.rawValue,
+      minimumMargin: Design.minimumMargin,
+      translucentBackground: Design.translucentBackground && !Window.reduceTransparency,
       theme: theme,
       fontSize: Editor.fontSize,
       showLineNumbers: Editor.showLineNumbers,
@@ -342,6 +345,54 @@ extension AppPreferences {
       indentUnit: Editor.indentUnit.characters,
       smartQuotesEnabled: Editor.smartQuotesEnabled
     )
+  }
+}
+
+extension AppPreferences {
+  /// Look of the editor page and of the window around it.
+  enum Design {
+    @Storage(key: "design.translucent-background", defaultValue: true)
+    static var translucentBackground: Bool {
+      didSet {
+        performUpdates { $0.updateDesign() }
+      }
+    }
+
+    /// From 0 (almost opaque) to 1 (very translucent).
+    @Storage(key: "design.translucency-intensity", defaultValue: 0.5)
+    static var translucencyIntensity: Double {
+      didSet {
+        performUpdates { $0.updateDesign() }
+      }
+    }
+
+    @Storage(key: "design.line-length", defaultValue: .medium)
+    static var lineLength: LineLength {
+      didSet {
+        performUpdates { $0.updatePageLayout() }
+      }
+    }
+
+    @Storage(key: "design.minimum-margin", defaultValue: 24)
+    static var minimumMargin: Double {
+      didSet {
+        performUpdates { $0.updatePageLayout() }
+      }
+    }
+
+    @Storage(key: "design.auto-hide-title-bar", defaultValue: true)
+    static var autoHideTitleBar: Bool {
+      didSet {
+        performUpdates { $0.updateDesign() }
+      }
+    }
+
+    @Storage(key: "design.auto-hide-footer", defaultValue: true)
+    static var autoHideFooter: Bool {
+      didSet {
+        performUpdates { $0.updateDesign() }
+      }
+    }
   }
 }
 
@@ -429,6 +480,15 @@ enum LineHeight: String, CompactCodableEnum {
       return 1.8
     }
   }
+}
+
+/// Maximum number of characters per line, `unlimited` follows the window width.
+enum LineLength: Int, Codable, CaseIterable {
+  case unlimited = 0
+  case narrow = 56
+  case medium = 64
+  case wide = 72
+  case extraWide = 80
 }
 
 enum NewWindowBehavior: String, CompactCodableEnum {

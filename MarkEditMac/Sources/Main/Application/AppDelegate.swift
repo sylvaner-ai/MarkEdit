@@ -173,6 +173,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       }
     }
 
+    if !AppUpdater.isEnabled {
+      hideUpdateMenuItem()
+    }
+
     // Install uncaught exception handler
     AppExceptionCatcher.install()
 
@@ -270,6 +274,7 @@ extension AppDelegate {
         .assistant,
         .general,
         .window,
+        .pageAppearance,
       ])
 
       // The window size relies on the SwiftUI content view size, it takes time

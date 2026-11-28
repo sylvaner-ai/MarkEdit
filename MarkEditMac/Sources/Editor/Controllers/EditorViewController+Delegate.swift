@@ -136,6 +136,8 @@ extension EditorViewController: EditorModuleCoreDelegate {
   func editorCoreWindowDidLoad(_ sender: EditorModuleCore) {
     hasFinishedLoading = true
     resetEditor()
+    updatePageLayout()
+    updateWindowColors(.current)
     notifyAppReady()
   }
 
@@ -214,6 +216,8 @@ extension EditorViewController: EditorModuleCoreDelegate {
     } else {
       cancelCompletion()
     }
+
+    updateFooterCounts()
 
     // The content is edited once contentEdited is true, it cannot go back
     hasBeenEdited = hasBeenEdited || contentEdited

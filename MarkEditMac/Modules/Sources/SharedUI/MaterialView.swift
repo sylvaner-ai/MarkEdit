@@ -23,6 +23,17 @@ public class MaterialView: NSView {
     }
   }
 
+  /// Use `.behindWindow` to blur what's behind the window, even when it isn't active.
+  public var blendingMode: NSVisualEffectView.BlendingMode {
+    get {
+      effectView.blendingMode
+    }
+    set {
+      effectView.blendingMode = newValue
+      effectView.state = newValue == .behindWindow ? .active : .followsWindowActiveState
+    }
+  }
+
   public var backdropBlur: Double? {
     get {
       effectView.backdropBlur

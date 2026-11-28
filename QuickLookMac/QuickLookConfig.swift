@@ -90,6 +90,9 @@ extension EditorConfig {
       visibleWhitespaceCharacter: nil,
       visibleLineBreakCharacter: nil,
       searchNormalizers: nil,
+      lineLength: nil,
+      minimumMargin: nil,
+      translucentBackground: nil,
       theme: "github-light", // Ignored (follow the system color scheme)
       fontSize: 12,
       showLineNumbers: false,

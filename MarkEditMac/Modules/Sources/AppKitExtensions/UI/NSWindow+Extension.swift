@@ -13,6 +13,11 @@ public extension NSWindow {
 
   // MARK: - Hierarchy
 
+  /// Root of the title bar, it also hosts the toolbar and the tab bar.
+  var titlebarRootView: NSView? {
+    titlebarContainerView
+  }
+
   /// Titlebar view under `NSTitlebarContainerView` that offers primary elements.
   var titlebarView: NSView? {
     titlebarContainerView?.firstDescendant { (view: NSView) in

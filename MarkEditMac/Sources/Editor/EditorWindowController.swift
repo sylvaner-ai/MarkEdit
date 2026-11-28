@@ -123,6 +123,21 @@ final class EditorWindowController: NSWindowController, NSWindowDelegate {
 
   // Refresh titlebar appearance after fullscreen transitions,
   // when the final `.fullScreen` style mask bit is available.
+  func windowWillEnterFullScreen(_ notification: Notification) {
+    editorViewController?.chrome.prepareForFullScreen()
+  }
+
+  func window(
+    _ window: NSWindow,
+    willUseFullScreenPresentationOptions proposedOptions: NSApplication.PresentationOptions = []
+  ) -> NSApplication.PresentationOptions {
+    guard AppPreferences.Design.autoHideTitleBar else {
+      return proposedOptions
+    }
+
+    return proposedOptions.union([.autoHideToolbar, .autoHideMenuBar, .fullScreen])
+  }
+
   func windowDidEnterFullScreen(_ notification: Notification) {
     updateTitleBarAppearance()
   }
@@ -191,7 +206,7 @@ private extension EditorWindowController {
 
   func updateTitleBarAppearance() {
     (window as? EditorWindow)?.updateTitleBarAppearance()
-    editorViewController?.updateWindowColors(.current)
+    editorViewController?.updateDesign()
   }
 
   func captureTabIndex(for window: NSWindow) {

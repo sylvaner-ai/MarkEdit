@@ -11,7 +11,8 @@ import MarkEditKit
 
 extension EditorViewController {
   func setTheme(_ theme: AppTheme, animated: Bool) {
-    guard animated && !AppDesign.reduceMotion else {
+    // A snapshot of a translucent editor can't be cross-dissolved
+    guard animated && !AppDesign.reduceMotion && !isTranslucent else {
       return setTheme(theme)
     }
 
@@ -69,7 +70,7 @@ extension EditorViewController {
   }
 
   func setShowSelectionStatus(enabled: Bool) {
-    statusView.isHidden = !enabled
+    chrome.apply()
   }
 
   func setTypewriterMode(enabled: Bool) {

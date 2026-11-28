@@ -1,3 +1,4 @@
+import { styleSheets } from '../common/store';
 import { BlockWrapper, Decoration, DOMEventHandlers, EditorView, ViewPlugin } from '@codemirror/view';
 import { Range, RangeSet } from '@codemirror/state';
 
@@ -101,7 +102,7 @@ export function adjustAlpha(color: string, alpha: number) {
 }
 
 export function notifyBackgroundColor(inputColor?: string) {
-  const color = inputColor ?? getComputedStyle(window.editor.dom).backgroundColor;
+  const color = inputColor ?? getThemeBackgroundColor();
   const match = color.match(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d*\.?\d+))?\s*\)/);
   if (match === null) {
     return console.error(`Invalid background color: ${color}`);
@@ -119,4 +120,24 @@ export function notifyBackgroundColor(inputColor?: string) {
     color: code,
     alpha,
   });
+}
+
+/**
+ * The native app needs the opaque theme color, even when the editor is made translucent.
+ */
+export function getThemeBackgroundColor() {
+  const translucency = styleSheets.translucency;
+  const wasDisabled = translucency?.disabled ?? true;
+
+  if (!wasDisabled && translucency !== undefined) {
+    translucency.disabled = true;
+  }
+
+  const color = getComputedStyle(window.editor.dom).backgroundColor;
+
+  if (!wasDisabled && translucency !== undefined) {
+    translucency.disabled = false;
+  }
+
+  return color;
 }

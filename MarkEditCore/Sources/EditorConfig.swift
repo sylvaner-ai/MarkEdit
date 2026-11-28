@@ -23,6 +23,9 @@ public struct EditorConfig: Encodable, Sendable {
   let visibleWhitespaceCharacter: String?
   let visibleLineBreakCharacter: String?
   let searchNormalizers: [String: String]?
+  let lineLength: Int?
+  let minimumMargin: Double?
+  let translucentBackground: Bool?
   let theme: String
   let fontSize: Double
   let showLineNumbers: Bool
@@ -53,6 +56,9 @@ public struct EditorConfig: Encodable, Sendable {
     visibleWhitespaceCharacter: String?,
     visibleLineBreakCharacter: String?,
     searchNormalizers: [String: String]?,
+    lineLength: Int?,
+    minimumMargin: Double?,
+    translucentBackground: Bool?,
     theme: String,
     fontSize: Double,
     showLineNumbers: Bool,
@@ -82,6 +88,9 @@ public struct EditorConfig: Encodable, Sendable {
     self.visibleWhitespaceCharacter = visibleWhitespaceCharacter
     self.visibleLineBreakCharacter = visibleLineBreakCharacter
     self.searchNormalizers = searchNormalizers
+    self.lineLength = lineLength
+    self.minimumMargin = minimumMargin
+    self.translucentBackground = translucentBackground
     self.theme = theme
     self.fontSize = fontSize
     self.showLineNumbers = showLineNumbers
@@ -114,6 +123,9 @@ public struct EditorConfig: Encodable, Sendable {
     try container.encode(visibleWhitespaceCharacter, forKey: "visibleWhitespaceCharacter")
     try container.encode(visibleLineBreakCharacter, forKey: "visibleLineBreakCharacter")
     try container.encode(searchNormalizers, forKey: "searchNormalizers")
+    try container.encode(lineLength, forKey: "lineLength")
+    try container.encode(minimumMargin, forKey: "minimumMargin")
+    try container.encode(translucentBackground, forKey: "translucentBackground")
     try container.encode(theme, forKey: "theme")
     try container.encode(fontSize, forKey: "fontSize")
     try container.encode(showLineNumbers, forKey: "showLineNumbers")
