@@ -3,100 +3,101 @@
     {
       "value" : {
         "linear-gradient" : [
-          "srgb:1.00000,0.99216,0.97255,1.00000",
-          "srgb:1.00000,0.97255,0.90980,1.00000"
+          "srgb:0.09020,0.19608,0.27843,1.00000",
+          "srgb:0.43529,0.60392,0.59216,1.00000"
         ]
       }
     },
     {
       "appearance" : "dark",
-      "value" : "system-dark"
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.03137,0.07059,0.11373,1.00000",
+          "srgb:0.14510,0.25490,0.27451,1.00000"
+        ]
+      }
     }
   ],
   "groups" : [
     {
-      "blend-mode" : "normal",
-      "blur-material" : null,
+      "name" : "Mark",
       "layers" : [
         {
-          "fill" : "none",
-          "glass-specializations" : [
+          "image-name" : "Mark.png",
+          "name" : "Mark default",
+          "glass" : false,
+          "opacity-specializations" : [
             {
-              "value" : false
+              "value" : 1
+            },
+            {
+              "appearance" : "dark",
+              "value" : 0
             },
             {
               "appearance" : "tinted",
-              "value" : true
+              "value" : 0
             }
-          ],
-          "image-name" : "Pen.png",
-          "name" : "Pen"
-        }
-      ],
-      "name" : "Pen",
-      "shadow-specializations" : [
-        {
-          "value" : {
-            "kind" : "none",
-            "opacity" : 0.5
-          }
+          ]
         },
         {
-          "appearance" : "dark",
-          "value" : {
-            "kind" : "none",
-            "opacity" : 0.5
-          }
+          "image-name" : "Mark Dark.png",
+          "name" : "Mark dark",
+          "glass" : false,
+          "opacity-specializations" : [
+            {
+              "value" : 0
+            },
+            {
+              "appearance" : "dark",
+              "value" : 1
+            },
+            {
+              "appearance" : "tinted",
+              "value" : 0
+            }
+          ]
         },
         {
-          "appearance" : "tinted",
-          "value" : {
-            "kind" : "none",
-            "opacity" : 0.5
-          }
+          "image-name" : "Mark Mono.png",
+          "name" : "Mark tinted",
+          "glass" : false,
+          "opacity-specializations" : [
+            {
+              "value" : 0
+            },
+            {
+              "appearance" : "dark",
+              "value" : 0
+            },
+            {
+              "appearance" : "tinted",
+              "value" : 1
+            }
+          ]
         }
       ],
-      "specular" : true,
+      "shadow" : {
+        "kind" : "none",
+        "opacity" : 0.5
+      },
+      "specular" : false,
       "translucency" : {
         "enabled" : false,
         "value" : 0.5
       }
     },
     {
-      "blur-material" : null,
+      "name" : "Card",
       "layers" : [
         {
-          "blend-mode-specializations" : [
-            {
-              "value" : "normal"
-            },
-            {
-              "appearance" : "tinted",
-              "value" : "normal"
-            }
-          ],
-          "fill-specializations" : [
-            {
-              "value" : "none"
-            },
-            {
-              "appearance" : "tinted",
-              "value" : "none"
-            }
-          ],
-          "glass-specializations" : [
-            {
-              "value" : false
-            },
-            {
-              "appearance" : "tinted",
-              "value" : true
-            }
-          ],
-          "hidden" : false,
-          "image-name" : "Quill Default.png",
-          "name" : "Default",
+          "image-name" : "Card.png",
+          "name" : "Card default",
+          "glass" : false,
           "opacity-specializations" : [
+            {
+              "value" : 1
+            },
             {
               "appearance" : "dark",
               "value" : 0
@@ -108,26 +109,9 @@
           ]
         },
         {
-          "fill-specializations" : [
-            {
-              "value" : "none"
-            },
-            {
-              "appearance" : "dark",
-              "value" : "none"
-            }
-          ],
-          "glass-specializations" : [
-            {
-              "value" : false
-            },
-            {
-              "appearance" : "dark",
-              "value" : false
-            }
-          ],
-          "image-name" : "Quill Dark.png",
-          "name" : "Dark",
+          "image-name" : "Card Dark.png",
+          "name" : "Card dark",
+          "glass" : false,
           "opacity-specializations" : [
             {
               "value" : 0
@@ -135,30 +119,17 @@
             {
               "appearance" : "dark",
               "value" : 1
+            },
+            {
+              "appearance" : "tinted",
+              "value" : 0
             }
           ]
         },
         {
-          "fill-specializations" : [
-            {
-              "value" : "none"
-            },
-            {
-              "appearance" : "tinted",
-              "value" : "none"
-            }
-          ],
-          "glass-specializations" : [
-            {
-              "value" : false
-            },
-            {
-              "appearance" : "tinted",
-              "value" : true
-            }
-          ],
-          "image-name" : "Quill Mono.png",
-          "name" : "Mono",
+          "image-name" : "Card Mono.png",
+          "name" : "Card tinted",
+          "glass" : false,
           "opacity-specializations" : [
             {
               "value" : 0
@@ -174,102 +145,34 @@
           ]
         }
       ],
-      "name" : "Quill",
-      "shadow-specializations" : [
-        {
-          "value" : {
-            "kind" : "none",
-            "opacity" : 0.5
-          }
-        },
-        {
-          "appearance" : "dark",
-          "value" : {
-            "kind" : "none",
-            "opacity" : 0.5
-          }
-        },
-        {
-          "appearance" : "tinted",
-          "value" : {
-            "kind" : "neutral",
-            "opacity" : 0.5
-          }
-        }
-      ],
-      "specular-specializations" : [
-        {
-          "value" : false
-        },
-        {
-          "appearance" : "tinted",
-          "value" : true
-        }
-      ],
+      "shadow" : {
+        "kind" : "none",
+        "opacity" : 0.5
+      },
+      "specular" : false,
       "translucency" : {
         "enabled" : false,
         "value" : 0.5
       }
     },
     {
-      "blur-material" : null,
+      "name" : "Landscape",
       "layers" : [
         {
-          "fill-specializations" : [
-            {
-              "value" : {
-                "solid" : "srgb:0.92941,0.73333,0.51373,1.00000"
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "solid" : "srgb:0.87843,0.65882,0.39608,1.00000"
-              }
-            }
-          ],
+          "image-name" : "Mountains.png",
+          "name" : "Mountains",
           "glass" : false,
-          "image-name" : "Vertical.svg",
-          "name" : "Vertical",
           "opacity-specializations" : [
             {
               "value" : 1
             },
             {
               "appearance" : "tinted",
-              "value" : 0.7
-            }
-          ]
-        },
-        {
-          "fill-specializations" : [
-            {
-              "value" : {
-                "solid" : "srgb:0.68627,0.74510,0.85098,1.00000"
-              }
-            },
-            {
-              "appearance" : "dark",
-              "value" : {
-                "solid" : "srgb:0.56078,0.65098,0.81961,1.00000"
-              }
-            }
-          ],
-          "glass" : false,
-          "image-name" : "Horizontal.svg",
-          "name" : "Horizontal",
-          "opacity-specializations" : [
-            {
-              "value" : 1
-            },
-            {
-              "appearance" : "tinted",
-              "value" : 0.5
+              "value" : 0.35
             }
           ]
         }
       ],
-      "name" : "Lines",
       "shadow" : {
         "kind" : "none",
         "opacity" : 0.5
