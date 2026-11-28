@@ -358,9 +358,17 @@ extension AppPreferences {
       }
     }
 
-    /// From 0 (almost opaque) to 1 (very translucent).
-    @Storage(key: "design.translucency-intensity", defaultValue: 0.5)
-    static var translucencyIntensity: Double {
+    /// From 0 (opaque) to 1 (fully transparent).
+    @Storage(key: "design.transparency", defaultValue: 0.4)
+    static var transparency: Double {
+      didSet {
+        performUpdates { $0.updateDesign() }
+      }
+    }
+
+    /// Blur of what shows through, from 0 (sharp) to 1 (strongest).
+    @Storage(key: "design.blur", defaultValue: 0.5)
+    static var blur: Double {
       didSet {
         performUpdates { $0.updateDesign() }
       }

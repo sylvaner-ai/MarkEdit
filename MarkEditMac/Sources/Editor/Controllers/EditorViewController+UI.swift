@@ -24,8 +24,6 @@ extension EditorViewController {
     self.view = wrapper
 
     // The backdrop stays below everything else
-    backdropView.material = .underWindowBackground
-    backdropView.blendingMode = .behindWindow
     backdropView.isHidden = true
     backdropView.frame = wrapper.bounds
     backdropView.autoresizingMask = [.width, .height]

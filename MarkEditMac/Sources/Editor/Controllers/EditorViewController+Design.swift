@@ -35,7 +35,7 @@ extension EditorViewController {
     )
   }
 
-  /// Colors of the window backdrop, used instead of the opaque background when translucent.
+  /// Tint and blur of the window backdrop, used instead of the opaque background when translucent.
   func updateBackdrop(color: NSColor) {
     guard hasDesignViews else {
       return
@@ -43,9 +43,10 @@ extension EditorViewController {
 
     let translucent = isTranslucent
 
-    // 0.97 is almost opaque, 0.47 is very translucent while text stays readable
-    let intensity = min(max(AppPreferences.Design.translucencyIntensity, 0), 1)
-    backdropView.tintColor = color.withAlphaComponent(0.97 - 0.5 * intensity).resolvedColor()
+    // Keep a trace of color even when fully transparent, so the window stays a solid target
+    let transparency = min(max(AppPreferences.Design.transparency, 0), 1)
+    let opacity = max(1 - transparency, 0.005)
+    backdropView.layerBackgroundColor = color.withAlphaComponent(opacity).resolvedColor()
     backdropView.isHidden = !translucent
     modernBackgroundView.isHidden = translucent
     view.window?.isOpaque = !translucent
@@ -58,7 +59,14 @@ extension EditorViewController {
     if translucent {
       view.window?.backgroundColor = .clear
       view.window?.titlebarView?.layerBackgroundColor = .clear
+
+      // Without an explicit value, clicks go through transparent areas
+      view.window?.ignoresMouseEvents = false
     }
+
+    let blur = min(max(AppPreferences.Design.blur, 0), 1)
+    view.window?.setBackdropBlurRadius(translucent ? Int((blur * Constants.maximumBlurRadius).rounded()) : 0)
+    view.window?.invalidateShadow()
 
     if hasFinishedLoading {
       bridge.config.setTranslucentBackground(enabled: translucent)
@@ -107,4 +115,10 @@ extension EditorViewController {
       self?.statusView.updateCounts(counts, isSelection: selection != nil)
     }
   }
+}
+
+// MARK: - Private
+
+private enum Constants {
+  static let maximumBlurRadius: Double = 100
 }

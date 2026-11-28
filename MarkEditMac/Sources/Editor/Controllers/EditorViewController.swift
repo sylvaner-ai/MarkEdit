@@ -102,8 +102,8 @@ final class EditorViewController: NSViewController {
     return anchor.constraint(equalToConstant: 0)
   }()
 
-  // Blurred backdrop showing what's behind the window
-  let backdropView = MaterialView()
+  // Tint of the translucent page, what's behind the window is blurred by the window server
+  let backdropView = NSView()
 
   // Reveals the title bar and the footer on hover
   private(set) lazy var chrome = EditorChromeController(editor: self)

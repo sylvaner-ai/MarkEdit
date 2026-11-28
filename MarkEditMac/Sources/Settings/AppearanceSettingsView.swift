@@ -9,7 +9,8 @@ import SettingsUI
 @MainActor
 struct AppearanceSettingsView: View {
   @State private var translucentBackground = AppPreferences.Design.translucentBackground
-  @State private var translucencyIntensity = AppPreferences.Design.translucencyIntensity
+  @State private var transparency = AppPreferences.Design.transparency
+  @State private var blur = AppPreferences.Design.blur
   @State private var lineLength = AppPreferences.Design.lineLength
   @State private var minimumMargin = AppPreferences.Design.minimumMargin
   @State private var autoHideTitleBar = AppPreferences.Design.autoHideTitleBar
@@ -30,13 +31,17 @@ struct AppearanceSettingsView: View {
         }
         .formLabel(alignment: .top, Localized.Settings.background)
 
-        Slider(value: $translucencyIntensity, in: 0...1)
-          .onChange(of: translucencyIntensity) {
-            AppPreferences.Design.translucencyIntensity = translucencyIntensity
+        percentSlider($transparency)
+          .onChange(of: transparency) {
+            AppPreferences.Design.transparency = transparency
           }
-          .frame(width: 220)
-          .disabled(!translucentBackground)
-          .formLabel(Localized.Settings.intensity)
+          .formLabel(Localized.Settings.transparency)
+
+        percentSlider($blur)
+          .onChange(of: blur) {
+            AppPreferences.Design.blur = blur
+          }
+          .formLabel(Localized.Settings.blur)
       }
 
       Section {
@@ -87,5 +92,17 @@ struct AppearanceSettingsView: View {
         .formLabel(alignment: .top, Localized.Settings.autoHide)
       }
     }
+  }
+
+  private func percentSlider(_ value: Binding<Double>) -> some View {
+    HStack {
+      Slider(value: value, in: 0...1)
+        .frame(width: 180)
+
+      Text(value.wrappedValue, format: .percent.precision(.fractionLength(0)))
+        .monospacedDigit()
+        .foregroundStyle(.secondary)
+    }
+    .disabled(!translucentBackground)
   }
 }

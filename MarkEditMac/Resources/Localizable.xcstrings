@@ -6888,17 +6888,6 @@
         }
       }
     },
-    "Intensity:" : {
-      "comment" : "Label for the translucency intensity slider",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Intensité :"
-          }
-        }
-      }
-    },
     "Opaque in full screen or when transparency is reduced." : {
       "comment" : "Hint for translucent background",
       "localizations" : {
@@ -7098,6 +7087,28 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Transparency:" : {
+      "comment" : "Label for the background transparency slider",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transparence :"
+          }
+        }
+      }
+    },
+    "Blur:" : {
+      "comment" : "Label for the background blur slider",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flou :"
           }
         }
       }

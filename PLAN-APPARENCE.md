@@ -23,7 +23,7 @@ Donner à MarkEdit l'expérience visuelle de Plain Text Editor, pour un usage pe
 | Onglets | Se masquent et réapparaissent avec la barre de titre |
 | Pied de page | Barre discrète visible au survol du bas : mots, caractères, ligne/colonne |
 | Plein écran | Même comportement de survol, fond opaque |
-| Transparence | Fenêtre floutée, interrupteur et curseur d'intensité ; opaque en plein écran ou avec « Réduire la transparence » |
+| Transparence | Fenêtre floutée, interrupteur et deux curseurs de 0 à 100 % (transparence, flou) ; opaque en plein écran ou avec « Réduire la transparence » |
 | Marges | Longueur de ligne maximale centrée (aucune, 56, 64, 72, 80 ; 64 par défaut) et marge minimale réglable |
 | Texte | Thème sobre clair et sombre : texte uni, titres en gras sans grossissement, symboles et liens estompés, aucun fond coloré. Thèmes existants conservés |
 | Police | Système à chasse fixe, taille 15, modifiable |
