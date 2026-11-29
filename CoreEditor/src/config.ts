@@ -71,6 +71,10 @@ export interface Config extends EditorConfig {
   visibleWhitespaceCharacter?: string;
   visibleLineBreakCharacter?: string;
   searchNormalizers?: { [key: string]: string };
+  // Page appearance, only provided by the main app
+  lineLength?: CodeGen_Int;
+  minimumMargin?: number;
+  translucentBackground?: boolean;
 }
 
 /**

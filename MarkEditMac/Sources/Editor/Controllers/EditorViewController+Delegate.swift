@@ -136,6 +136,8 @@ extension EditorViewController: EditorModuleCoreDelegate {
   func editorCoreWindowDidLoad(_ sender: EditorModuleCore) {
     hasFinishedLoading = true
     resetEditor()
+    updatePageLayout()
+    updateWindowColors(.current)
     notifyAppReady()
   }
 
@@ -215,6 +217,14 @@ extension EditorViewController: EditorModuleCoreDelegate {
       cancelCompletion()
     }
 
+    // Moving the cursor alone doesn't change the counters
+    let hasSelection = !selectedLineColumn.selectionText.isEmpty
+    if contentEdited || hasSelection || footerHasSelection {
+      updateFooterCounts()
+    }
+
+    footerHasSelection = hasSelection
+
     // The content is edited once contentEdited is true, it cannot go back
     hasBeenEdited = hasBeenEdited || contentEdited
 
@@ -250,7 +260,6 @@ extension EditorViewController: EditorModuleCoreDelegate {
 
   func editorCoreCompositionEnded(_ sender: EditorModuleCore, selectedLineColumn: LineColumnInfo) {
     statusView.updateLineColumn(selectedLineColumn)
-    layoutStatusView()
 
     if AppRuntimeConfig.restoreLastSelection {
       EditorSelectionHistory.save(

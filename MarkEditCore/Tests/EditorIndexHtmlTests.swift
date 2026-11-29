@@ -10,6 +10,17 @@ import JavaScriptCore
 import XCTest
 
 final class EditorIndexHtmlTests: XCTestCase {
+  func testHostAppIndexURL() {
+    let appex = URL(filePath: "/Applications/App.app/Contents/PlugIns/Preview.appex", directoryHint: .isDirectory)
+    XCTAssertEqual(
+      EditorIndexHtml.hostAppIndexURL(extensionURL: appex)?.path(percentEncoded: false),
+      "/Applications/App.app/Contents/Resources/index.html"
+    )
+
+    let app = URL(filePath: "/Applications/App.app", directoryHint: .isDirectory)
+    XCTAssertNil(EditorIndexHtml.hostAppIndexURL(extensionURL: app))
+  }
+
   func testMissingSettings() {
     XCTAssertNil(EditorIndexHtml.userSettings(at: nil))
     let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)

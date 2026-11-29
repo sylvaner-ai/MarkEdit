@@ -145,6 +145,23 @@ public final class WebBridgeConfig {
 
     webView?.invoke(path: "webModules.config.setSmartQuotesEnabled", message: message, completion: completion)
   }
+
+  public func setPageLayout(lineLength: Int, minimumMargin: Double, completion: ((Result<Void, WKWebView.InvokeError>) -> Void)? = nil) {
+    let message = BridgeMessage(
+      ("lineLength", lineLength),
+      ("minimumMargin", minimumMargin)
+    )
+
+    webView?.invoke(path: "webModules.config.setPageLayout", message: message, completion: completion)
+  }
+
+  public func setTranslucentBackground(enabled: Bool, completion: ((Result<Void, WKWebView.InvokeError>) -> Void)? = nil) {
+    let message = BridgeMessage(
+      ("enabled", enabled)
+    )
+
+    webView?.invoke(path: "webModules.config.setTranslucentBackground", message: message, completion: completion)
+  }
 }
 
 public enum TabKeyBehavior: Int, Codable, Sendable {

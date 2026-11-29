@@ -23,6 +23,18 @@ extension EditorViewController {
     let wrapper = NSView(frame: CGRect(x: 0, y: 0, width: 720, height: 480))
     self.view = wrapper
 
+    // The backdrop stays below everything else
+    backdropView.isHidden = true
+    backdropView.frame = wrapper.bounds
+    backdropView.autoresizingMask = [.width, .height]
+    wrapper.addSubview(backdropView)
+
+    // Below the tint
+    blurView.isHidden = true
+    blurView.frame = wrapper.bounds
+    blurView.autoresizingMask = [.width, .height]
+    wrapper.addSubview(blurView, positioned: .below, relativeTo: backdropView)
+
     wrapper.addSubview(modernBackgroundView)
     wrapper.addSubview(findPanel)
     wrapper.addSubview(replacePanel)
@@ -47,7 +59,6 @@ extension EditorViewController {
       modernBackgroundView.leadingAnchor.constraint(equalTo: wrapper.leadingAnchor),
       modernBackgroundView.trailingAnchor.constraint(equalTo: wrapper.trailingAnchor),
       modernBackgroundView.bottomAnchor.constraint(equalTo: wrapper.bottomAnchor),
-      modernBackgroundView.topAnchor.constraint(equalTo: modernEffectView.bottomAnchor),
     ])
 
     modernEffectView.material = .titlebar
@@ -72,6 +83,13 @@ extension EditorViewController {
         view.needsLayout = true
       }
     }
+
+    NSWorkspace.shared.notificationCenter.addObserver(
+      self,
+      selector: #selector(accessibilityOptionsDidChange(_:)),
+      name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification,
+      object: nil
+    )
 
     NotificationCenter.default.addObserver(
       self,
@@ -129,15 +147,17 @@ extension EditorViewController {
     (view.window as? EditorWindow)?.prefersTintedToolbar = prefersTintedToolbar
 
     let isMainWindow = view.window?.isMainWindow ?? false
-    let isFullscreen = view.window?.styleMask.contains(.fullScreen) ?? false
+    let isFullscreen = view.window?.isFullScreen ?? false
+    // With an auto-hiding title bar, nothing should show through the space it leaves
     let reduceTransparency = !isMainWindow || AppDesign.reduceTransparency || isFullscreen
+      || AppPreferences.Design.autoHideTitleBar
     let baseColor = backgroundColor.withAlphaComponent(reduceTransparency ? 1.0 : 0.01)
 
     view.window?.backgroundColor = baseColor
     titlebarView?.layerBackgroundColor = baseColor
 
     modernBackgroundView.layerBackgroundColor = backgroundColor
-    modernEffectView.isHidden = reduceTransparency
+    modernEffectView.isHidden = isTranslucent || (reduceTransparency && !AppPreferences.Design.autoHideTitleBar)
 
     // The effect view is hidden when transparency is reduced, so the material only matters otherwise
     let material = AppRuntimeConfig.toolbarTranslucency.material
@@ -149,6 +169,7 @@ extension EditorViewController {
     statusView.setBackgroundColor(backgroundColor)
     findPanel.setBackgroundColor(backgroundColor)
     replacePanel.setBackgroundColor(backgroundColor)
+    updateBackdrop(color: backgroundColor)
   }
 
   func updateVisibleTransientTintColors(for theme: AppTheme) {
@@ -197,6 +218,7 @@ extension EditorViewController {
     )
 
     modernEffectHeight.constant = view.safeAreaInsets.top + panelDivider.frame.height
+    updatePanelDivider(animated: animated)
     modernDividerView.update(animated).alphaValue = findPanel.mode == .hidden ? 0 : AppDesign.dividerAlpha
 
     // The position of this divider should be fixed
@@ -224,17 +246,12 @@ extension EditorViewController {
   }
 
   func layoutStatusView() {
-    // To fit better for the huge corner radius
-    let margin: Double = 16
-
     statusView.frame = CGRect(
-      x: view.bounds.width - statusView.frame.width - margin,
-      y: bottomPanelHeight + margin + 2, // Vertical margins are intentionally larger to visually look the same
-      width: statusView.frame.width,
-      height: statusView.frame.height
+      x: 0,
+      y: bottomPanelHeight,
+      width: view.bounds.width,
+      height: EditorStatusView.preferredHeight
     )
-
-    view.mirrorImmediateSubviewIfNeeded(statusView)
   }
 
   func handleMouseMoved(_ event: NSEvent) {
@@ -628,12 +645,16 @@ private extension EditorViewController {
     )
   }
 
+  @objc func accessibilityOptionsDidChange(_ notification: Notification) {
+    updateDesign()
+  }
+
   @objc func windowDidBecomeMain(_ notification: Notification) {
     guard (notification.object as? NSWindow) == view.window else {
       return
     }
 
-    updateWindowColors(.current)
+    updateDesign()
 
     if AppRuntimeConfig.nativeSearchQuerySync {
       updateNativeSearchQuery()

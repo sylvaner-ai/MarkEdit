@@ -5,6 +5,7 @@
 //  Created by cyan on 12/12/22.
 
 import AppKit
+import AppKitExtensions
 import SharedUI
 import WebKit
 import ExtensionCore
@@ -13,6 +14,7 @@ import MarkEditKit
 import Statistics
 import TextCompletion
 
+// swiftlint:disable:next type_body_length
 final class EditorViewController: NSViewController {
   var hasFinishedLoading = false {
     didSet {
@@ -99,6 +101,25 @@ final class EditorViewController: NSViewController {
   private(set) lazy var modernEffectHeight: NSLayoutConstraint = {
     let anchor = modernEffectView.heightAnchor
     return anchor.constraint(equalToConstant: 0)
+  }()
+
+  // Tint of the translucent page, blurView blurs what's behind the window
+  let backdropView = NSView()
+  let blurView = BackdropBlurView()
+
+  // Reveals the title bar and the footer on hover
+  private(set) lazy var chrome = EditorChromeController(editor: self)
+
+  var footerHasSelection = false
+  var footerTask: Task<Void, Never>?
+
+  // The opaque background stops below the title bar, unless the title bar auto-hides
+  private(set) lazy var backgroundBelowTitleBar = {
+    modernBackgroundView.topAnchor.constraint(equalTo: modernEffectView.bottomAnchor)
+  }()
+
+  private(set) lazy var backgroundFullHeight = {
+    modernBackgroundView.topAnchor.constraint(equalTo: view.topAnchor)
   }()
 
   private(set) lazy var findPanel = {
@@ -274,6 +295,11 @@ final class EditorViewController: NSViewController {
     configureToolbar()
   }
 
+  override func viewDidAppear() {
+    super.viewDidAppear()
+    updateDesign()
+  }
+
   override func viewDidLayout() {
     super.viewDidLayout()
     guard !hasUnfinishedAnimations else {
@@ -416,6 +442,8 @@ extension EditorViewController {
         documentChanged: documentChanged
       )
 
+      self.updateFooterCounts()
+
       self.pendingResetCount -= 1
       if self.pendingResetCount == 0 {
         self.resetContinuations.forEach { $0.resume() }
@@ -430,7 +458,7 @@ extension EditorViewController {
     }
 
     hasBeenEdited = false
-    setShowSelectionStatus(enabled: AppPreferences.Editor.showSelectionStatus)
+    updateFooterVisibility()
   }
 
   func setHasModalSheet(value: Bool) {

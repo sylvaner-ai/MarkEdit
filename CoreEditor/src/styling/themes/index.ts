@@ -1,5 +1,7 @@
 import { EditorTheme } from '../types';
 
+import PlainLight from './plain-light';
+import PlainDark from './plain-dark';
 import GitHubLight from './github-light';
 import GitHubDark from './github-dark';
 import XcodeLight from './xcode-light';
@@ -18,6 +20,8 @@ import SolarizedLight from './solarized-light';
 import SolarizedDark from './solarized-dark';
 
 const themes: { [key: string]: (() => EditorTheme) | undefined } = {
+  'plain-light': PlainLight,
+  'plain-dark': PlainDark,
   'github-light': GitHubLight,
   'github-dark': GitHubDark,
   'xcode-light': XcodeLight,

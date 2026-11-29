@@ -97,6 +97,7 @@ struct AppTheme {
 extension AppTheme: CaseIterable, Hashable {
   static var allCases: [AppTheme] {
     [
+      PlainLight, PlainDark,
       GitHubLight, GitHubDark,
       XcodeLight, XcodeDark,
       Dracula,
@@ -108,6 +109,26 @@ extension AppTheme: CaseIterable, Hashable {
       RosePineDawn, RosePine,
       SolarizedLight, SolarizedDark,
     ]
+  }
+
+  static var PlainLight: Self {
+    Self(
+      isDark: false,
+      editorTheme: "plain-light",
+      windowBackground: NSColor(hexCode: 0xfbfbfb),
+      colorPattern: ["#fbfbfb", "#1d1d1f", "#48484a", "#8e8e93", "#c7c7cc"],
+      prefersTintedColors: false
+    )
+  }
+
+  static var PlainDark: Self {
+    Self(
+      isDark: true,
+      editorTheme: "plain-dark",
+      windowBackground: NSColor(hexCode: 0x1e1e1e),
+      colorPattern: ["#1e1e1e", "#e5e5ea", "#c7c7cc", "#8e8e93", "#48484a"],
+      prefersTintedColors: false
+    )
   }
 
   static var GitHubLight: Self {
@@ -272,6 +293,8 @@ extension AppTheme: CaseIterable, Hashable {
 
   var displayName: String {
     switch self {
+    case Self.PlainLight, Self.PlainDark:
+      return Localized.Settings.plainTheme
     case Self.GitHubLight, Self.GitHubDark:
       return "GitHub"
     case Self.XcodeLight, Self.XcodeDark:

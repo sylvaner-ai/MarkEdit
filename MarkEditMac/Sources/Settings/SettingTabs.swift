@@ -12,6 +12,10 @@ extension SettingsTabViewController {
     Self(EditorSettingsView(), title: Localized.Settings.editor, icon: Icons.characterCursorIbeam)
   }
 
+  static var pageAppearance: Self {
+    Self(AppearanceSettingsView(), title: Localized.Settings.pageAppearance, icon: Icons.paintpalette)
+  }
+
   static var assistant: Self {
     Self(AssistantSettingsView(), title: Localized.Settings.assistant, icon: Icons.wandAndSparkles)
   }

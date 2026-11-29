@@ -12,11 +12,7 @@ import os.log
  */
 public enum EditorIndexHtml {
   public static var sharedFileExists: Bool {
-    guard let url = sharedURL else {
-      return false
-    }
-
-    return FileManager.default.fileExists(atPath: url.path(percentEncoded: false))
+    extensionTemplateURL != nil
   }
 
   public static func fromAppBundle(config: EditorConfig, userSettings: String) -> String {
@@ -53,6 +49,18 @@ public enum EditorIndexHtml {
     } catch {
       assertionFailure("Failed to copy index.html to shared container: \(error)")
     }
+  }
+
+  /// For `App.app/Contents/PlugIns/Name.appex`, the `App.app/Contents/Resources/index.html` file.
+  static func hostAppIndexURL(extensionURL: URL) -> URL? {
+    guard extensionURL.pathExtension == "appex" else {
+      return nil
+    }
+
+    return extensionURL
+      .deletingLastPathComponent()
+      .deletingLastPathComponent()
+      .appending(path: "Resources/index.html", directoryHint: .notDirectory)
   }
 
   static func userSettings(at url: URL?) -> String? {
@@ -98,8 +106,16 @@ private extension EditorIndexHtml {
     return try? Data(contentsOf: url)
   }
 
+  // Ad-hoc signed builds have no app group, so the shared copy is never written,
+  // extensions then read the index.html of the app that contains them.
+  static var extensionTemplateURL: URL? {
+    [sharedURL, hostAppIndexURL(extensionURL: Bundle.main.bundleURL)].compactMap(\.self).first {
+      FileManager.default.fileExists(atPath: $0.path(percentEncoded: false))
+    }
+  }
+
   static var sharedContents: String {
-    guard let url = sharedURL else {
+    guard let url = extensionTemplateURL else {
       return ""
     }
 

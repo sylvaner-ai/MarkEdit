@@ -8,6 +8,7 @@
     "development": "en",
     "supported": [
       "Base",
+      "fr",
       "zh-Hans",
       "zh-Hant",
     ],
@@ -32,6 +33,7 @@
             { "path": "AppIcon.icon", "target-membership": [ "MarkEditMac/resources" ] },
             { "path": "Localizable.xcstrings", "target-membership": [ "MarkEditMac/resources" ] },
             { "path": "MarkEdit.sdef", "target-membership": [ "MarkEditMac/resources" ] },
+            { "path": "MarkEditDocument.icns", "target-membership": [ "MarkEditMac/resources" ] },
           ],
         }, {
           "kind": "group",

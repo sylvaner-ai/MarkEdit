@@ -5,6 +5,8 @@
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleTypeIconFile</key>
+			<string>MarkEditDocument.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Markdown</string>
 			<key>LSTypeIsPackage</key>
@@ -71,6 +73,8 @@
 			<string>$(PRODUCT_MODULE_NAME).EditorDocument</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeIconFile</key>
+			<string>MarkEditDocument.icns</string>
 			<key>CFBundleTypeName</key>
 			<string>Plain Text</string>
 			<key>LSTypeIsPackage</key>

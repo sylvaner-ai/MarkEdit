@@ -10,7 +10,7 @@ import replaceSelections from './modules/commands/replaceSelections';
 
 import { resetKeyStates } from './modules/events';
 import { setUp, setGutterHovered, applyReducedMotion } from './styling/config';
-import { notifyBackgroundColor } from './styling/helper';
+import { notifyBackgroundColor, getThemeBackgroundColor } from './styling/helper';
 import { loadTheme } from './styling/themes';
 import { recalculateTextMetrics } from './modules/config';
 import { getReadableContent } from './modules/lezer';
@@ -350,7 +350,8 @@ function observeContentHeightChanges(scrollDOM: HTMLElement) {
 
 function observeBackgroundColorChanges(element: HTMLElement) {
   const observer = new MutationObserver(() => {
-    const currentColor = getComputedStyle(element).backgroundColor;
+    // Not the computed color, which is transparent when the page is translucent
+    const currentColor = getThemeBackgroundColor();
     if (currentColor !== storage.backgroundColor) {
       storage.backgroundColor = currentColor;
       notifyBackgroundColor(currentColor);

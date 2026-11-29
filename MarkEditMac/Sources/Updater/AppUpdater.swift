@@ -11,6 +11,9 @@ import MarkEditKit
 
 @MainActor
 enum AppUpdater {
+  /// Disabled in this fork, an upstream release would replace the customized app.
+  static let isEnabled = false
+
   private enum Constants {
     static let defaultOSVer = "1.0.0"
     static let endpoint = "https://api.github.com/repos/MarkEdit-app/MarkEdit/releases/latest"
@@ -23,6 +26,10 @@ enum AppUpdater {
   }
 
   static func checkForUpdates(explicitly: Bool) async {
+    guard isEnabled else {
+      return Logger.log(.info, "App updates are disabled")
+    }
+
     guard explicitly || automatically else {
       return Logger.log(.info, "App update checks have been skipped")
     }
