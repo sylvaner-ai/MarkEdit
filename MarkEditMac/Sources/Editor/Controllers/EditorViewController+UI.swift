@@ -29,6 +29,12 @@ extension EditorViewController {
     backdropView.autoresizingMask = [.width, .height]
     wrapper.addSubview(backdropView)
 
+    // Below the tint
+    blurView.isHidden = true
+    blurView.frame = wrapper.bounds
+    blurView.autoresizingMask = [.width, .height]
+    wrapper.addSubview(blurView, positioned: .below, relativeTo: backdropView)
+
     wrapper.addSubview(modernBackgroundView)
     wrapper.addSubview(findPanel)
     wrapper.addSubview(replacePanel)

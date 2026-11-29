@@ -53,6 +53,7 @@ extension EditorViewController {
     let opacity = max(1 - transparency, 0.005)
     backdropView.layerBackgroundColor = color.withAlphaComponent(opacity).resolvedColor()
     backdropView.isHidden = !translucent
+    blurView.isHidden = !translucent
     modernBackgroundView.isHidden = translucent
     view.window?.isOpaque = !translucent
 
@@ -73,7 +74,7 @@ extension EditorViewController {
     }
 
     let blur = min(max(AppPreferences.Design.blur, 0), 1)
-    view.window?.setBackdropBlurRadius(translucent ? Int((blur * Constants.maximumBlurRadius).rounded()) : 0)
+    blurView.radius = translucent ? blur * Constants.maximumBlurRadius : 0
     view.window?.invalidateShadow()
 
     if hasFinishedLoading {

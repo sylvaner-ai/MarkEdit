@@ -5,6 +5,7 @@
 //  Created by cyan on 12/12/22.
 
 import AppKit
+import AppKitExtensions
 import SharedUI
 import WebKit
 import ExtensionCore
@@ -102,8 +103,9 @@ final class EditorViewController: NSViewController {
     return anchor.constraint(equalToConstant: 0)
   }()
 
-  // Tint of the translucent page, what's behind the window is blurred by the window server
+  // Tint of the translucent page, blurView blurs what's behind the window
   let backdropView = NSView()
+  let blurView = BackdropBlurView()
 
   // Reveals the title bar and the footer on hover
   private(set) lazy var chrome = EditorChromeController(editor: self)
